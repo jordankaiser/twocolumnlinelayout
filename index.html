@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Flow Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'teal-marker': '#00C9C8',
+                    },
+                    fontFamily: {
+                        'sans': ['"Roboto Condensed"', 'sans-serif'],
+                        'hand': ['"Patrick Hand"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f5f5f4; /* stone-100 */
+        }
+        .dashed-line-h {
+            background-image: linear-gradient(to right, #00C9C8 50%, transparent 50%);
+            background-position: top;
+            background-size: 10px 4px; /* dash size */
+            background-repeat: repeat-x;
+            height: 4px;
+        }
+        .dashed-line-conn {
+            border-top: 2px dashed #00C9C8;
+        }
+    </style>
+</head>
+<body class="text-gray-800 p-8 min-h-screen">
+
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- HEADER SECTION -->
+        <header class="flex flex-col items-center mb-16 relative">
+            <div class="flex justify-center items-end gap-6 mb-6">
+                <!-- Left Image -->
+                <div class="w-48 h-32 relative transform -rotate-2 opacity-80">
+                    <img src="https://placehold.co/300x200/e5e5e5/a3a3a3?text=Police+1" class="w-full h-full object-cover shadow-sm rounded-sm">
+                </div>
+                <!-- Center Main Image -->
+                <div class="w-64 h-64 relative z-10 -mb-8">
+                    <div class="w-full h-full rounded-full overflow-hidden border-8 border-white shadow-xl bg-white">
+                        <img src="https://placehold.co/400x400/e5e5e5/333333?text=Police+Run-ins" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Right Image -->
+                <div class="w-48 h-32 relative transform rotate-2 opacity-80">
+                    <img src="https://placehold.co/300x200/e5e5e5/a3a3a3?text=Police+2" class="w-full h-full object-cover shadow-sm rounded-sm">
+                </div>
+            </div>
+            
+            <h1 class="text-4xl font-light uppercase tracking-widest mt-12 text-gray-700">Police Run-ins</h1>
+            <div class="w-40 h-3 bg-teal-marker rounded-sm mt-2 opacity-90 brush-stroke"></div>
+        </header>
+
+
+        <!-- MAIN FLOW CHART -->
+        <div class="relative pb-32">
+            
+            <!-- CENTRAL VERTICAL LINE -->
+            <!-- We make this absolute relative to the flow chart container. It starts after the top split and goes down to Release. -->
+            <div class="absolute left-1/2 transform -translate-x-1/2 top-10 bottom-24 w-1.5 bg-teal-marker z-0 rounded-full"></div>
+
+            <!-- SECTION: DIVERSION / JUVENILE HALL SPLIT -->
+            <div class="relative mb-24">
+                <!-- Horizontal Dashed Line -->
+                <div class="absolute top-11 left-[15%] right-[15%] h-1 dashed-line-h z-0"></div>
+                
+                <div class="flex justify-between relative z-10">
+                    <!-- LEFT: DIVERSION -->
+                    <div class="w-1/3 pl-12">
+                        <div class="relative flex flex-col items-start">
+                            <!-- Dot on horizontal line -->
+                            <div class="absolute right-[-1.5rem] top-11 transform translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-teal-marker rounded-full z-20"></div>
+                             
+                            <!-- Label -->
+                            <h2 class="text-3xl font-light uppercase tracking-wide text-gray-600 mb-2 bg-[#f5f5f4] pr-4">Diversion</h2>
+                            
+                            <!-- Image -->
+                            <div class="mt-4 transform -rotate-1">
+                                <img src="https://placehold.co/300x200/e5e5e5/a3a3a3?text=Diversion" class="w-64 rounded shadow-md">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTER INTERSECTION NODE -->
+                    <div class="absolute left-1/2 top-11 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-teal-marker rounded-full z-20"></div>
+
+                    <!-- RIGHT: JUVENILE HALL -->
+                    <div class="w-1/3 pr-12 text-right">
+                         <div class="relative flex flex-col items-end">
+                            <!-- Dot on horizontal line -->
+                             <div class="absolute left-[-1.5rem] top-11 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-teal-marker rounded-full z-20"></div>
+
+                            <!-- Label -->
+                            <h2 class="text-3xl font-light uppercase tracking-wide text-gray-600 mb-2 bg-[#f5f5f4] pl-4">Juvenile Hall</h2>
+                            
+                            <!-- Image -->
+                            <div class="mt-4 transform rotate-1 flex justify-end">
+                                <img src="https://placehold.co/200x250/e5e5e5/a3a3a3?text=Juvenile+Hall" class="w-48 rounded shadow-md">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: COURT -->
+            <div class="relative mb-8">
+                <div class="absolute left-1/2 -ml-24 top-0 transform -translate-x-full">
+                    <h2 class="text-3xl font-light uppercase tracking-wide text-gray-600 bg-[#f5f5f4] pr-4">Court</h2>
+                    <div class="w-24 h-2 bg-teal-marker mt-1"></div>
+                </div>
+                <!-- Node on line -->
+                 <div class="absolute left-1/2 transform -translate-x-1/2 top-4 w-6 h-6 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+            </div>
+
+            <!-- TIMELINE EVENTS -->
+            <div class="space-y-16 mt-24">
+                
+                <!-- Event: Arraignment (Left) -->
+                <div class="flex items-center justify-between relative">
+                    <div class="w-1/2 pr-16 text-right flex flex-col items-end">
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold uppercase tracking-wider underline decoration-gray-300 underline-offset-4 leading-tight">Arraignment /<br>Detention<br>Hearing</span>
+                            <div class="w-16 h-0 border-t-2 border-dashed border-teal-marker ml-4"></div>
+                        </div>
+                    </div>
+                    <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    <div class="w-1/2 pl-16"></div>
+                </div>
+
+                <!-- Event: Transfer Hearing (Right) -->
+                 <div class="flex items-center justify-between relative">
+                    <div class="w-1/2 pr-16"></div>
+                    <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    <div class="w-1/2 pl-16 text-left flex flex-col items-start">
+                        <div class="flex items-center">
+                             <div class="w-16 h-0 border-t-2 border-dashed border-teal-marker mr-4"></div>
+                            <span class="text-lg font-bold uppercase tracking-wider underline decoration-gray-300 underline-offset-4 leading-tight">Transfer<br>Hearing</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Event: Pre Plea Hearing (Left) -->
+                <div class="flex items-center justify-between relative">
+                    <div class="w-1/2 pr-16 text-right flex flex-col items-end">
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold uppercase tracking-wider underline decoration-gray-300 underline-offset-4 leading-tight">Pre Plea<br>Hearing</span>
+                            <div class="w-16 h-0 border-t-2 border-dashed border-teal-marker ml-4"></div>
+                        </div>
+                    </div>
+                    <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    <div class="w-1/2 pl-16"></div>
+                </div>
+
+                 <!-- Event: Pre Trial Motions (Right) -->
+                 <div class="flex items-center justify-between relative">
+                    <div class="w-1/2 pr-16"></div>
+                    <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    <div class="w-1/2 pl-16 text-left flex flex-col items-start">
+                        <div class="flex items-center">
+                             <div class="w-16 h-0 border-t-2 border-dashed border-teal-marker mr-4"></div>
+                            <span class="text-lg font-bold uppercase tracking-wider underline decoration-gray-300 underline-offset-4 leading-tight">Pre Trial<br>Motions</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Event: Plea Bargain (Left) -->
+                 <div class="flex items-center justify-between relative">
+                    <div class="w-1/2 pr-16 text-right flex flex-col items-end">
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold uppercase tracking-wider underline decoration-gray-300 underline-offset-4 leading-tight">Plea<br>Bargain</span>
+                            <div class="w-16 h-0 border-t-2 border-dashed border-teal-marker ml-4"></div>
+                        </div>
+                    </div>
+                    <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    <div class="w-1/2 pl-16"></div>
+                </div>
+
+                <!-- Event: Release (Bottom Node) -->
+                <div class="flex items-center justify-between relative pt-8">
+                     <!-- Node -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-7 h-7 bg-teal-marker rounded-full z-10 border-4 border-[#f5f5f4]"></div>
+                    
+                    <div class="w-1/2 pr-16"></div>
+                    <div class="absolute left-1/2 ml-10 transform -translate-y-1/2 top-10">
+                         <h2 class="text-3xl font-light uppercase tracking-wide text-gray-600">Release</h2>
+                         <div class="w-24 h-2 bg-teal-marker mt-1"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM SECTION: SENTENCING -->
+            <div class="flex justify-end mt-24 pr-12">
+                <div class="relative w-1/3 flex flex-col items-center">
+                     <div class="absolute -top-10 -right-4 w-40 text-right">
+                        <p class="font-hand text-gray-500 text-lg transform -rotate-6">"Disposition"<br>= "Sentencing"</p>
+                     </div>
+                     <img src="https://placehold.co/300x250/e5e5e5/a3a3a3?text=Court+Scene" class="rounded shadow-lg w-full max-w-sm">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
